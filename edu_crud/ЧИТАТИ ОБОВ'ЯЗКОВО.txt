@@ -1,0 +1,11 @@
+1. Встановити залежності: `pip install sqlalchemy alembic faker`
+2. Ініціалізувати Alembic: `alembic init alembic`
+3. Створити першу міграцію: `alembic revision --autogenerate -m "init tables"`
+4. Застосувати міграції: `alembic upgrade head`
+5. Заповнити базу фейковими даними: `python seed.py`
+6. Перевірити select-функції: `python -c "import my_select; print(my_select.select_1())"`
+7. Використовувати CLI для CRUD:
+   * Створити: `python main.py -a create -m Teacher -n "Boris Jonson"`
+   * Показати список: `python main.py -a list -m Teacher`
+   * Оновити: `python main.py -a update -m Teacher --id 1 -n "Andrew Bezos"`
+   * Видалити: `python main.py -a remove -m Teacher --id 1`
